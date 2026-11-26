@@ -1,0 +1,33 @@
+# Same seed + same config = identical run. Change one knob at a time when experimenting.
+seed: 42
+
+grid:
+  width: 150
+  height: 150
+  initial_tree_density: 0.5   # fraction of cells that start as trees
+
+rates:
+  p_grow: 0.01        # per tick, per EMPTY cell: chance it becomes a tree
+  p_lightning: 0.1    # per tick: chance that ONE random tree is struck
+  p_spread: 0.9       # chance a dry tree catches from ONE burning neighbor, no wind
+
+ash_duration: 3       # ticks a cell stays ash before becoming empty
+
+moisture:
+  mean: 0.3           # 0 = bone dry, 1 = soaked (never ignites)
+  variation: 0.3      # how far cells deviate from the mean
+  smoothing: 6        # blur radius in cells: bigger = larger wet/dry patches
+
+wind:
+  blows_toward: E     # N, E, S or W: the direction the air moves (and pushes fire)
+  strength: 0.5       # 0 = calm, 1 = fire almost never spreads upwind
+
+viewer:
+  cell_size: 5        # pixels per cell
+  fps: 30
+
+experiment:
+  n_seeds: 50
+  ticks: 2000
+  burn_in: 200        # ignore the first ticks when collecting fire sizes
+  output_dir: results

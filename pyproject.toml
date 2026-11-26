@@ -1,0 +1,26 @@
+[project]
+name = "forestfire"
+version = "0.1.0"
+description = "Forest-fire cellular automaton (learning project 1)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pygame-ce>=2.5",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+forestfire-view = "forestfire.viewer:main"
+forestfire-experiments = "forestfire.experiments:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
